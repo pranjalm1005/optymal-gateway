@@ -1,0 +1,26 @@
+.night-sky { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #0c0d17 0%, #13142a 45%, #282d52 75%, #3f467a 100%); }
+[data-theme="dark"] .night-sky { display: block; }
+
+.star { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: #e8ebff;
+  animation: twinkle 6s ease-in-out infinite; }
+.star.spark { background:
+  linear-gradient(#e8ebff, #e8ebff) center / 1px 100% no-repeat,
+  linear-gradient(#e8ebff, #e8ebff) center / 70% 1px no-repeat; border-radius: 0; }
+@keyframes twinkle { 50% { scale: .6; filter: brightness(.6); } }
+
+.moon { position: absolute; top: 13%; right: 29%; width: 40px; height: 40px; border-radius: 50%;
+  box-shadow: inset 11px -9px 0 #d9dec6; filter: drop-shadow(0 0 14px #d9dec666); }
+
+.fog { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 60%; filter: blur(28px);
+  animation: drift 40s ease-in-out infinite alternate; }
+.fog-back { background:
+  radial-gradient(ellipse 30% 35% at 20% 60%, #5660a077, transparent 70%),
+  radial-gradient(ellipse 28% 28% at 52% 50%, #4a528c55, transparent 70%),
+  radial-gradient(ellipse 35% 35% at 82% 75%, #5660a066, transparent 70%); }
+.fog-front { animation-duration: 28s; animation-direction: alternate-reverse; background:
+  radial-gradient(ellipse 40% 30% at 35% 90%, #6a73b366, transparent 70%),
+  radial-gradient(ellipse 35% 28% at 70% 92%, #6a73b355, transparent 70%); }
+@keyframes drift { from { translate: -6% 0; } to { translate: 6% 0; } }
+
+@media (prefers-reduced-motion: reduce) { .star, .fog { animation: none; } }
